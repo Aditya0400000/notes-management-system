@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Welcome Quote -->
+<section class="text-center py-4 bg-light">
+    <h3 class="fw-bold fst-italic">"Your Notes, Organized and Accessible"</h3>
+</section>
+
+<!-- Banner Section -->
+<section class="banner-section text-center py-5" style="background-color:#e0f7fa;">
+    <div class="container">
+        <h1 class="banner-title fw-bold mb-3">
+            <span class="step-up">Welcome to</span><br>
+            <span class="step-down"> My Notes</span>
+        </h1>
+        <p class="lead mb-4">A modern, secure, and easy-to-use Notes Management System</p>
+       
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="card shadow feature-card h-100 p-4">
+                    <i class="ri-speed-line fs-1 mb-3 text-primary"></i>
+                    <h5 class="fw-bold mb-2">Fast & Easy to Use</h5>
+                    <p class="text-muted">Quickly add, edit, and access your notes anytime.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow feature-card h-100 p-4">
+                    <i class="ri-shield-check-line fs-1 mb-3 text-success"></i>
+                    <h5 class="fw-bold mb-2">Secure Note Storage</h5>
+                    <p class="text-muted">Your notes are private and securely stored in your account.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow feature-card h-100 p-4">
+                    <i class="ri-global-line fs-1 mb-3 text-warning"></i>
+                    <h5 class="fw-bold mb-2">Access Anytime, Anywhere</h5>
+                    <p class="text-muted">Manage your notes from any device, anytime you need.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Banner stepping stairs */
+.banner-title .step-up {
+    display: inline-block;
+    transform: translateY(-15px);
+    color: #00796b;
+    transition: transform 0.3s, color 0.3s;
+}
+.banner-title .step-down {
+    display: inline-block;
+    transform: translateY(0px);
+    color: #004d40;
+    transition: transform 0.3s, color 0.3s;
+}
+.banner-title:hover .step-up {
+    transform: translateY(-25px);
+    color: #004d40;
+}
+.banner-title:hover .step-down {
+    transform: translateY(10px);
+    color: #00796b;
+}
+
+/* Feature cards hover effect */
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+/* Responsive image in banner */
+.banner-section img {
+    max-width: 100%;
+    height: auto;
+}
+</style>
+{% endblock %}

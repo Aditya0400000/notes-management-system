@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Contact Messages Report</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 20px;
+        }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; /* VERY IMPORTANT */
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: left;
+            vertical-align: top; /* auto row height */
+        }
+
+        th {
+            background-color: #eaeaea;
+        }
+
+        /* COLUMN WIDTHS */
+        .col-id { width: 5%; }
+        .col-user { width: 15%; }
+        .col-email { width: 20%; }
+        .col-message { width: 45%; }
+        .col-date { width: 15%; }
+
+        /* TEXT WRAP FIX FOR XHTML2PDF */
+        .wrap-text {
+            word-break: break-all;
+            white-space: normal;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Contact Messages Report</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th class="col-id">#</th>
+            <th class="col-user">User</th>
+            <th class="col-email">Email</th>
+            <th class="col-message">Message</th>
+            <th class="col-date">Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for c in contacts %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+
+            <td class="wrap-text">
+                {% if c.user %}
+                    {{ c.user.username }}
+                {% else %}
+                    {{ c.name }}
+                {% endif %}
+            </td>
+
+            <td class="wrap-text">
+                {% if c.user %}
+                    {{ c.user.email }}
+                {% else %}
+                    {{ c.email }}
+                {% endif %}
+            </td>
+
+            <td class="wrap-text">
+                {{ c.message }}
+            </td>
+
+            <td>{{ c.created_at|date:"d M Y" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

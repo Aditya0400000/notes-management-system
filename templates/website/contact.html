@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<br>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <!-- Card container -->
+            <div class="card shadow-lg p-5 border border-primary about-card" style="border-radius: 15px; background: #f8f9fa;">
+                
+                <!-- Heading -->
+                <h2 class="text-center fw-bold display-5 mb-3" style="font-size: 3rem; text-shadow: 1px 1px 2px #ccc;">
+                    Contact Us
+                </h2>
+                <!-- Form start -->
+                <form method="post" >
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="fw-bold">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="text-danger small">{{ field.errors }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn w-100 fw-bold"
+                        style="background: linear-gradient(45deg, #004d40, #004d40); color: black; border: none; transition: 0.3s;">
+                        Send Message
+                    </button>
+                </form>
+                <!-- Form end -->
+
+            </div>
+            <!-- Card end -->
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Input & textarea focus effect */
+    input, textarea {
+        transition: all 0.3s;
+    }
+    
+   input.form-control:focus,
+textarea.form-control:focus {
+    outline: none !important;
+    box-shadow: 0 0 8px rgba(240, 121, 10, 0.64) !important;
+    border-color: #df2e0eff !important;
+}
+
+    /* Make labels bold */
+    label {
+        font-weight: 600;
+    }
+
+    /* Button hover effect */
+    button.btn:hover {
+        background: linear-gradient(45deg, #004d40, #004d40);
+        transform: scale(1.03);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Card shadow hover */
+    .about-card:hover {
+        transform: translateY(-5px);
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+</style>
+{% endblock %}

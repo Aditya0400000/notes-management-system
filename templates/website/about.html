@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Introduction Section -->
+    <div class="row mb-5 justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow p-4 text-center border-primary about-card">
+                <h2 class="fw-bold display-5 mb-3">About Us</h2>
+                <p class="lead">
+                    Notes Management System is a modern, secure and easy-to-use platform designed 
+                    for students, teachers and professionals. Our goal is to make storing, organizing, 
+                    and accessing notes simple and efficient.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="row mb-5 justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow p-4 text-center border-success about-card">
+                <h3 class="fw-semibold display-6 mb-3">Our Mission</h3>
+                <p class="lead">
+                    Our mission is to provide an intuitive and secure platform where users can manage
+                    all their important notes effortlessly. We aim to enhance productivity by offering
+                    smooth access to your notes anytime, from anywhere.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5 justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow p-4 text-center border-warning about-card">
+                <h3 class="fw-semibold display-6 mb-3">Key Features</h3>
+                <ul class="list-unstyled lead">
+                    <li class="mb-2">✔ Secure user authentication</li>
+                    <li class="mb-2">✔ Upload, edit, and delete notes easily</li>
+                   <li class="mb-2">✔ Fast search functionality</li> 
+                    <li class="mb-2">✔ Clean and modern user interface</li>
+                    <li class="mb-2">✔ Fully responsive and mobile-friendly design</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="row mb-4 justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold display-5 border-bottom border-3 pb-2 border-dark d-inline-block">
+                    Our Team
+                </h2>
+                <p class="text-muted mt-2">
+                    Meet the developers behind this project
+                </p>
+            </div>
+
+            <!-- Placeholder Team Card -->
+            <div class="row justify-content-center">
+                <div class="col-md-4 col-sm-6 mb-4">
+                    <div class="card shadow p-4 text-center border-secondary about-card">
+                        <div class="d-flex justify-content-center align-items-center" style="height: 120px;">
+                            <span class="text-muted" style="font-size: 3rem;">👤</span>
+                        </div>
+                        <h4 class="mt-3">Our Team Coming Soon</h4>
+                        <p class="text-secondary">
+                            Developer details will be displayed here shortly.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    /* About Cards Hover Effect */
+    .about-card {
+        border-radius: 15px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .about-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+</style>
+{% endblock %}

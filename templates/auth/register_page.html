@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+
+{% block title %}
+   Register Page
+{% endblock %}
+
+{% block content %}
+<div class="register-page-wrapper">
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="row w-100">
+            <div class="col-md-6 col-lg-5 mx-auto">
+                <!-- Registration card -->
+                <div class="card p-5 shadow register-card">
+                    <h3 class="text-center mb-4 fw-bold register-title">Registration Form</h3>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Username:</label>
+                            <input type="text" name="username" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email:</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Password:</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Confirm Password:</label>
+                            <input type="password" name="confirm_password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 mt-3 btn-hover">
+                            Create Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Full page wrapper to ensure footer stays at bottom */
+.register-page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Card styling */
+.register-card {
+    background-color: #ffffff;
+    border: 2px solid #cef00dff;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Card hover effect */
+.register-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* Input focus effect */
+input.form-control:focus, textarea.form-control:focus {
+    box-shadow: 0 0 8px rgba(240, 121, 10, 0.64);
+    border-color: #df2e0eff;
+}
+
+/* Button hover effect */
+.btn-hover {
+    transition: background-color 0.3s, transform 0.3s;
+}
+.btn-hover:hover {
+    background-color: #d4c200;
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+.register-title {
+    font-size: 1.8rem;
+}
+
+@media (max-width: 767px) {
+    .register-card {
+        padding: 3rem 2rem;
+    }
+}
+</style>
+{% endblock %}

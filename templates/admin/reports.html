@@ -1,0 +1,254 @@
+{% extends "layout.html" %}
+{% block title %}Notes Reports{% endblock %}
+
+{% block content %}
+<div class="container notes-report-container mt-5">
+
+  <!-- Heading -->
+  <div class="d-flex align-items-center mb-4">
+    <h3 class="fw-bold text-primary mb-0">📑 Notes Reports</h3>
+    <a href="{% url 'admin_dashboard' %}" class="btn back-btn ms-auto">⬅ Back</a>
+  </div>
+
+  <!-- Filter Section -->
+  <form method="get" class="filter-box mb-5">
+    <div class="row g-4 align-items-end">
+
+      <div class="col-lg-3 col-md-6">
+        <label class="form-label fw-semibold text-muted">From Date</label>
+        <input type="date" name="start" class="form-control report-input"
+               value="{{ request.GET.start }}">
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <label class="form-label fw-semibold text-muted">To Date</label>
+        <input type="date" name="end" class="form-control report-input"
+               value="{{ request.GET.end }}">
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <label class="form-label fw-semibold text-muted">Select User</label>
+        <select name="user" class="form-select report-input">
+          <option value="" {% if not request.GET.user %}selected{% endif %}>All Users</option>
+          {% for u in users %}
+            <option value="{{ u.id }}"
+              {% if request.GET.user == u.id|stringformat:"s" %}selected{% endif %}>
+              {{ u.username }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-lg-3 col-md-6 d-flex gap-3">
+        <button class="btn report-btn-primary w-100">🔍 Filter</button>
+        <a href="{% url 'notes_report_pdf' %}?{{ request.GET.urlencode }}"
+           class="btn report-btn-danger w-100">📄 PDF</a>
+      </div>
+
+    </div>
+  </form>
+
+  <!-- Table -->
+  <div class="table-box">
+    <table id="notesTable" class="table align-middle"
+           style="table-layout: fixed; width: 100%;">
+      <thead>
+        <tr>
+          <th style="width:5%;">#</th>
+          <th style="width:20%;">User</th>
+          <th style="width:60%;">Title</th>
+          <th style="width:15%;">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for note in notes %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ note.user.username }}</td>
+          <td style="word-wrap: break-word;">{{ note.title }}</td>
+          <td>{{ note.created_at|date:"d M Y" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- DataTables -->
+<link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    $('#notesTable').DataTable({
+      pageLength: 8,
+      language: {
+        paginate: { previous: "⬅ Previous", next: "Next ➡" }
+      }
+    });
+  });
+</script>
+
+<style>
+/* ================= Container ================= */
+.notes-report-container {
+  padding-bottom: 40px;
+}
+
+/* ================= Back Button ================= */
+.back-btn {
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.20);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.back-btn:hover {
+  background-color: #545b62;
+  box-shadow: 0 7px 18px rgba(0,0,0,0.35);
+}
+
+/* ================= FILTER BOX (OPTIMIZED & SAFE) ================= */
+.filter-box {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  transition: box-shadow 0.35s ease, border 0.35s ease;
+}
+
+.filter-box:hover {
+  box-shadow: 0 20px 45px rgba(13,110,253,0.22);
+  border: 1px solid rgba(13,110,253,0.35);
+}
+
+/* ================= Inputs ================= */
+.report-input {
+  height: 48px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+
+/* ================= Buttons ================= */
+.report-btn-primary {
+  background-color: #0d6efd;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 12px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.report-btn-primary:hover {
+  background-color: #6610f2;
+  box-shadow: 0 8px 20px rgba(102,16,242,0.4);
+}
+
+.report-btn-danger {
+  background-color: #dc3545;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 12px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.report-btn-danger:hover {
+  background-color: #bb2d3b;
+  box-shadow: 0 8px 20px rgba(220,53,69,0.4);
+}
+
+/* ================= TABLE BOX (FIXED HOVER) ================= */
+.table-box {
+  margin-top: 40px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  transition: box-shadow 0.35s ease, border 0.35s ease;
+}
+
+.table-box:hover {
+  box-shadow: 0 22px 50px rgba(102,16,242,0.25);
+  border: 1px solid rgba(102,16,242,0.35);
+}
+
+/* ================= Table ================= */
+table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+table thead {
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  color: #fff;
+}
+
+table td {
+  word-wrap: break-word;
+}
+
+table tbody tr:hover {
+  background-color: #f1f4ff;
+  transition: background-color 0.3s ease;
+}
+
+/* ================= DataTables ================= */
+.dataTables_filter,
+.dataTables_length {
+  margin-bottom: 15px;
+}
+
+.dataTables_filter input,
+.dataTables_length select {
+  height: 38px;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+/* ================= Focus styles ================= */
+.report-input:focus,
+.form-control:focus,
+.form-select:focus,
+.dataTables_filter input:focus,
+.dataTables_length select:focus {
+  border-color: #df2e0e !important;
+  box-shadow: 0 0 0 0.25rem rgba(223, 46, 14, 0.25) !important;
+  outline: none;
+}
+
+/* ================= Pagination ================= */
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  border-radius: 20px;
+  padding: 6px 14px;
+  margin: 0 4px;
+  background: #e9ecef;
+  transition: 0.3s;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background-color: #0d6efd !important;
+  color: #fff !important;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background-color: #6610f2 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 15px rgba(102,16,242,0.4);
+}
+
+/*  Previous / Next text color */
+.dataTables_wrapper .dataTables_paginate 
+.paginate_button.previous:hover,
+.dataTables_wrapper .dataTables_paginate 
+.paginate_button.next:hover {
+  color: #000 !important;
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "layout.html" %}
+
+{% block title %}My Notes{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Search Bar -->
+    <div class="row mb-4 justify-content-center">
+        <div class="col-md-6">
+            <form method="get" class="d-flex search-bar rounded-pill overflow-hidden">
+                <input type="text" name="q" value="{{ query }}" 
+                       class="form-control border-0 px-4 py-2 search-input" 
+                       placeholder="Search notes by title or description...">
+                <button type="submit" class="btn btn-primary px-4 search-btn">
+                    <i class="ri-search-line"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notes List -->
+    {% if notes %}
+    <div class="row">
+        {% for note in notes %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card shadow p-4 text-center border-primary note-card">
+
+                {% if note.image %}
+                <img src="{{ note.image.url }}" class="card-img-top mb-3 note-img">
+                {% endif %}
+
+                <h4 class="fw-bold">{{ note.title }}</h4>
+                <p class="text-muted mb-2">{{ note.description|truncatechars:120 }}</p>
+                <p class="text-secondary small mb-1">Created: {{ note.created_at|date:"d M Y • h:i A" }}</p>
+                <p class="text-secondary small">Owner: <strong>{{ note.user.username }}</strong></p>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-between mt-3 note-buttons">
+                    <a href="{% url 'note_detail' note.id %}" class="btn btn-info btn-note">Open</a>
+                    <a href="{% url 'update_note' note.id %}" class="btn btn-warning btn-note">Edit</a>
+                    <a href="{% url 'delete_note' note.id %}" class="btn btn-danger btn-note" onclick="return confirm('Are you sure?')">Delete</a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-warning text-center py-4">
+        <h5>No notes found</h5>
+        <p class="mb-2">You haven't added any notes yet or no match found for your search.</p>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+/* ---------------- Search Bar Enhanced ---------------- */
+.search-bar {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.20);
+    transition: box-shadow 0.3s;
+}
+.search-bar:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.search-input {
+    font-weight: 500;
+    background: #fff;
+}
+.search-input:focus {
+    box-shadow: none;
+}
+
+/* Search Button Hover */
+.search-btn {
+    transition: transform 0.3s, background-color 0.3s;
+}
+.search-btn:hover {
+    background-color: #0a58ca;
+    transform: scale(1.08);
+}
+
+/* ---------------- Note Card Hover ---------------- */
+.note-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.note-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+/* Note Image */
+.note-img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+/* ---------------- Note Buttons Styling ---------------- */
+.btn-note {
+    padding: 8px 22px;
+    font-size: 0.90rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Button Hover Effects */
+.btn-note:hover {
+    transform: scale(1.10);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Make space between buttons better */
+.note-buttons a {
+    flex: 1;
+    margin: 0 6px;
+}
+</style>
+{% endblock %}

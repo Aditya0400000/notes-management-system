@@ -1,0 +1,177 @@
+{% extends "layout.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container dashboard-container mt-5">
+
+  <!-- MAIN HEADING -->
+  <h3 class="fw-bold mb-5 text-primary">
+    📊 Admin Dashboard
+  </h3>
+
+  <!-- ================= NOTES SECTION ================= -->
+  <h4 class="fw-bold mb-4 text-dark">
+    📝 Notes Overview
+  </h4>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card bg-primary text-white shadow">
+        <div class="card-body dashboard-card-body">
+          <h6>Total Users</h6>
+          <h2>{{ total_users }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card bg-success text-white shadow">
+        <div class="card-body dashboard-card-body">
+          <h6>Total Notes</h6>
+          <h2>{{ total_notes }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card bg-warning text-dark shadow">
+        <div class="card-body dashboard-card-body">
+          <h6>Today's Notes</h6>
+          <h2>{{ today_notes }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card bg-dark text-white shadow">
+        <div class="card-body dashboard-card-body">
+          <h6>Last 7 Days</h6>
+          <h2>{{ weekly_notes }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mb-5">
+    <a href="{% url 'notes_report' %}" class="btn dashboard-btn">
+      📑 Notes Reports
+    </a>
+  </div>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <h4 class="fw-bold mb-4 text-dark">
+    📩 Contact Us Messages
+  </h4>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card bg-danger text-white shadow">
+        <div class="card-body dashboard-card-body">
+          <h6>Total Messages</h6>
+          <h2>{{ total_contacts }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card bg-info text-white shadow">
+        <div class="card-body dashboard-card-body">
+          <h6>Today's Messages</h6>
+          <h2>{{ today_contacts }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card bg-secondary text-white shadow">
+        <div class="card-body dashboard-card-body">
+          <h6>Last 7 Days</h6>
+          <h2>{{ weekly_contacts }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card bg-dark text-white shadow">
+        <div class="card-body dashboard-card-body">
+          <h6>This Month</h6>
+          <h2>{{ monthly_contacts }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <a href="{% url 'contact_reports' %}" class="btn dashboard-btn">
+      📬 Contact Reports
+    </a>
+  </div>
+
+</div>
+
+<!-- ================= STYLE ================= -->
+<style>
+  .dashboard-card {
+    border: none;
+    border-radius: 18px;
+    min-height: 180px;
+    transition: all 0.35s ease;
+    cursor: pointer;
+  }
+
+  .dashboard-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
+  }
+
+  .dashboard-card-body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .dashboard-card-body h6 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    opacity: 0.95;
+  }
+
+  .dashboard-card-body h2 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-top: 12px;
+  }
+
+  .dashboard-btn {
+    background-color: #0d6efd;
+    color: #fff;
+    padding: 14px 36px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 35px;
+    transition: all 0.3s ease;
+    border: none;
+  }
+
+  .dashboard-btn:hover {
+    background-color: #6610f2;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 16, 242, 0.4);
+  }
+
+  @media (min-width: 992px) {
+    .dashboard-container {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  }
+</style>
+
+{% endblock %}
